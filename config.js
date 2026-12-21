@@ -11,7 +11,7 @@ window.CONFIG = {
 
   EQUIPES: [
     { id: "laurent",     nom: "Laurent",     jour: "lundi",    membres: ["Laurent", "Laura", "Eva"] },
-    { id: "grand-maman", nom: "Grand Maman", jour: "mardi",    membres: ["Grand Maman", "Raph", "Madelaine"] },
+    { id: "grand-maman", nom: "Grand Maman", jour: "mardi",    membres: ["Grand Maman", "Raph", "Madeleine"] },
     { id: "caro",        nom: "Caro",        jour: "mercredi", membres: ["Caro", "Véra", "Zoé"] },
     { id: "camille",     nom: "Camille",     jour: "vendredi", membres: ["Camille", "Pierre", "Anaïs"] },
     { id: "isa",         nom: "Isa",         jour: "samedi",   membres: ["Isa", "Lucy", "Olivier"] }
