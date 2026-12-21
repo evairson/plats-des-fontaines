@@ -208,7 +208,8 @@
       '<p class="centre">' + phrase + "</p>" +
       (etat.resultatsOuverts ? "" :
         '<p class="centre discret petit">Chacun note les repas des autres équipes, à partir du jour du repas. ' +
-        "Les notes restent secrètes jusqu'à l'annonce des résultats.</p>")
+        "Les notes restent secrètes jusqu'à l'annonce des résultats.</p>") +
+      '<p class="actions changer"><button type="button" class="simple" data-vue="sortir">Changer de personne</button></p>'
     );
   }
 
@@ -365,7 +366,7 @@
     }
     var n = ev.target.closest("[data-noter]");
     if (n) { ev.preventDefault(); return vueNoter(n.getAttribute("data-noter")); }
-    var a = ev.target.closest("a[data-vue]");
+    var a = ev.target.closest("[data-vue]");
     if (a) { ev.preventDefault(); aller(a.getAttribute("data-vue")); }
   });
 

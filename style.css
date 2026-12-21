@@ -202,3 +202,6 @@ tr.vous td { color: #8f98aa; }
   .prix li span { display: block; }
   th, td { padding: 8px 3px; }
 }
+
+.changer { margin-top: 36px; }
+.changer button { font-size: 0.8em; padding: 5px 14px; }
