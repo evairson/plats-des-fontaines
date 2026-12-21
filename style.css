@@ -1,0 +1,204 @@
+/* Les plats des Fontaines */
+
+html { background: #eef0f2; }
+
+body {
+  margin: 0;
+  padding: 32px 12px 48px;
+  color: #1f2a44;
+  font-family: "Varela Round", "Trebuchet MS", sans-serif;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #c9ced8;
+  padding: 40px 48px 28px;
+}
+
+h1, h2, h3 { font-weight: normal; color: #1f2a44; }
+
+h1 {
+  font-size: 2.1em;
+  margin: 0;
+
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.4em;
+  margin: 0.2em 0 1em;
+  text-align: center;
+}
+
+h3 {
+  font-size: 1.15em;
+  margin: 2em 0 0.6em;
+}
+
+a { color: #1f2a44; }
+a:hover { color: #5a6680; }
+
+.entete { text-align: center; padding-bottom: 6px; margin-bottom: 30px; border-bottom: 1px solid #1f2a44; }
+.surtitre { margin: 0 0 10px; color: #5a6680; }
+
+.fleuron {
+  margin: 14px auto;
+  font-size: 0 !important;
+  color: transparent;
+  width: 140px;
+  height: 9px;
+  background:
+    linear-gradient(#1f2a44, #1f2a44) left center / 58px 1px no-repeat,
+    linear-gradient(#1f2a44, #1f2a44) right center / 58px 1px no-repeat;
+  position: relative;
+}
+.fleuron::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 6px; height: 6px;
+  border: 1px solid #1f2a44;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.menu { font-size: 0.92em; margin-bottom: 8px; }
+.menu a { white-space: nowrap; text-decoration: none; color: #5a6680; }
+.menu a:hover { color: #1f2a44; }
+.menu a.actif { color: #1f2a44; border-bottom: 1px solid #1f2a44; }
+.menu .sep { color: #a3abbb; margin: 0 10px; }
+
+.centre { text-align: center; }
+.discret { color: #5a6680; }
+.petit { font-size: 0.9em; }
+
+.salut { text-align: center; margin-top: 0; color: #5a6680; }
+
+/* Formulaires */
+
+.carnet { max-width: 340px; margin: 0 auto; }
+
+label.champ { display: block; margin: 18px 0 6px; font-size: 0.95em; color: #5a6680; }
+
+select, input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #a3abbb;
+  border-radius: 0;
+  color: #1f2a44;
+}
+
+select:focus, input:focus { outline: 1px solid #1f2a44; outline-offset: 2px; }
+
+button {
+  font: inherit;
+  font-size: 0.85em;
+
+  background: #1f2a44;
+  color: #fff;
+  border: 1px solid #1f2a44;
+  padding: 8px 22px;
+  cursor: pointer;
+  border-radius: 0;
+}
+button:hover { background: #34415f; }
+button[disabled] { opacity: 0.6; cursor: wait; }
+
+button.simple { background: #fff; color: #1f2a44; }
+button.simple:hover { background: #f2f4f7; }
+
+td button { padding: 4px 14px; font-size: 0.78em; }
+
+.actions { margin-top: 28px; text-align: center; }
+.actions button + button { margin-left: 10px; }
+
+.erreur {
+  border: 1px solid #9b3b3b;
+  color: #7a2626;
+  padding: 8px 12px;
+  margin: 16px 0;
+ 
+}
+.note-info {
+  border-top: 1px solid #c9ced8;
+  border-bottom: 1px solid #c9ced8;
+  padding: 8px 12px;
+  margin: 16px 0 24px;
+  text-align: center;
+ 
+}
+
+/* Tableaux */
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; }
+th, td { padding: 10px 6px; text-align: left; vertical-align: middle; border-bottom: 1px solid #e1e4ea; }
+th { font-weight: normal; font-size: 0.9em; color: #5a6680; border-bottom: 1px solid #1f2a44; }
+td.nb, th.nb { text-align: right; white-space: nowrap; }
+tr.vous td { color: #8f98aa; }
+.jour { white-space: nowrap; }
+.jour::first-letter { text-transform: uppercase; }
+.cuisiniers { display: block; font-size: 0.85em; color: #5a6680; }
+
+.etat-ok { color: #1f2a44; }
+.etat-attente { color: #8f98aa; }
+
+/* Notation */
+
+.critere { padding: 16px 0 14px; border-bottom: 1px solid #e1e4ea; }
+.critere:last-of-type { border-bottom: none; }
+.critere-titre { font-size: 1.05em; }
+.critere-aide { display: block; margin-bottom: -6px; font-size: 0.88em; color: #5a6680; }
+
+.echelle { display: flex; gap: 4px; margin-top: 10px; flex-wrap: nowrap; }
+.echelle label { flex: 1 1 0; min-width: 0; }
+.echelle input { position: absolute; opacity: 0; pointer-events: none; }
+.echelle span {
+  display: block;
+  text-align: center;
+  border: 1px solid #c9ced8;
+  background: #fff;
+  padding: 5px 0;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+.echelle label:hover span { border-color: #1f2a44; }
+.echelle input:checked + span { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+.echelle input:focus-visible + span { outline: 1px solid #1f2a44; outline-offset: 2px; }
+.bornes { display: flex; justify-content: space-between; font-size: 0.78em; color: #8f98aa; margin-top: 3px; }
+
+.manque .critere-titre { color: #7a2626; }
+
+/* Résultats */
+
+.podium td:first-child { width: 2.5em; color: #5a6680; }
+.premier td { font-weight: 600; }
+.premier td:first-child { color: #1f2a44; }
+.moyenne { font-size: 1.05em; }
+
+.prix { list-style: none; padding: 0; margin: 0; }
+.prix li { padding: 6px 0; border-bottom: 1px solid #e1e4ea; }
+.prix li span { font-size: 0.8em; color: #5a6680; display: inline-block; min-width: 16em; }
+
+.detail { font-size: 0.9em; overflow-x: auto; }
+.detail table { min-width: 560px; }
+.detail th { font-size: 0.7em; }
+
+.pied { margin-top: 36px; border-top: 1px solid #1f2a44; text-align: center; font-size: 0.85em; color: #8f98aa; }
+.pied p { margin: 10px 0 0; }
+
+@media (max-width: 560px) {
+  body { padding: 12px 6px 30px; font-size: 17px; }
+  .page { padding: 26px 16px 20px; }
+  h1 { font-size: 1.45em; }
+  .cuisiniers { display: block; }
+  .echelle { gap: 2px; }
+  .echelle span { font-size: 0.85em; }
+  .prix li span { display: block; }
+  th, td { padding: 8px 3px; }
+}
