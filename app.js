@@ -61,6 +61,8 @@
   }
 
   function marquerMenu(vue) {
+    // Le menu (programme / résultats) n'apparaît qu'une fois les résultats révélés.
+    menu.hidden = !(etat && etat.resultatsOuverts) || !!window.MODE_ADMIN;
     var liens = menu.querySelectorAll("a");
     for (var i = 0; i < liens.length; i++) liens[i].classList.toggle("actif", liens[i].getAttribute("data-vue") === vue);
   }
@@ -136,7 +138,6 @@
     api("entrer").then(function (r) {
       etat = r;
       localStorage.setItem(CLE_SESSION, JSON.stringify(session));
-      menu.hidden = false;
       vueProgramme();
     }).catch(function (e) {
       if (!nouvelle) {
@@ -279,14 +280,7 @@
 
   function vueResultats(admin) {
     marquerMenu("resultats");
-    if (!admin && !etat.resultatsOuverts) {
-      afficher(
-        "<h2>Les résultats</h2>" +
-        '<p class="centre">Les résultats ne sont pas encore disponibles.</p>' +
-        '<p class="centre fleuron">&#10086;</p>'
-      );
-      return;
-    }
+    if (!admin && !etat.resultatsOuverts) return vueProgramme();
 
     afficher('<h2>Les résultats</h2><p class="centre discret">Dépouillement en cours&hellip;</p>');
     api(admin ? "admin" : "resultats").then(function (r) {
