@@ -25,7 +25,7 @@ window.CONFIG = {
     { id: "originalite", nom: "L'originalité",            aide: "Une recette qui sort de l'ordinaire." },
     { id: "quantite",    nom: "La quantité",              aide: "Assez pour tout le monde, sans excès." },
     { id: "effort",      nom: "L'effort",                 aide: "Le travail et le soin apportés." },
-    { id: "local",       nom: "Le local",                 aide: "Des produits de la région." }
+    { id: "local",       nom: "Le local",                 aide: "Des produits et des plats de la région." }
   ],
 
   NOTE_MAX: 10,
