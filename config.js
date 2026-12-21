@@ -9,9 +9,6 @@ window.CONFIG = {
   SEMAINE: "2026-12-21",
   FUSEAU: "+01:00",
 
-  // Date et heure à partir desquelles les résultats sont dévoilés.
-  RESULTATS: "2026-12-27T10:00:00+01:00",
-
   EQUIPES: [
     { id: "laurent",     nom: "Laurent",     jour: "lundi",    membres: ["Laurent", "Laura", "Eva"] },
     { id: "grand-maman", nom: "Grand Maman", jour: "mardi",    membres: ["Grand Maman", "Raph", "Madeleine"] },

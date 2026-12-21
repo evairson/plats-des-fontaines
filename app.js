@@ -35,17 +35,6 @@
     return new Date(debut + JOURS.indexOf(jour) * 86400000);
   }
 
-  function dateLisible(d) {
-    var parties = new Intl.DateTimeFormat("fr-FR", {
-      timeZone: "Europe/Paris", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"
-    }).formatToParts(d);
-    var p = {};
-    parties.forEach(function (x) { p[x.type] = x.value; });
-    var texte = p.weekday + " " + p.day + " " + p.month;
-    if (p.hour !== "00" || p.minute !== "00") texte += " à " + Number(p.hour) + " h" + (p.minute !== "00" ? " " + p.minute : "");
-    return texte;
-  }
-
   function jourEtDate(jour) {
     var d = dateDuJour(jour);
     var j = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", day: "numeric" }).format(d);
@@ -218,7 +207,7 @@
       '<p class="centre">' + phrase + "</p>" +
       (etat.resultatsOuverts ? "" :
         '<p class="centre discret petit">Chacun note les repas des autres équipes, à partir du jour du repas. ' +
-        "Les notes restent secrètes ; les résultats seront dévoilés le " + echapper(dateLisible(new Date(C.RESULTATS))) + ".</p>")
+        "Les notes restent secrètes jusqu'à l'annonce des résultats.</p>")
     );
   }
 
@@ -293,9 +282,7 @@
     if (!admin && !etat.resultatsOuverts) {
       afficher(
         "<h2>Les résultats</h2>" +
-        '<p class="centre">Patience&hellip;</p>' +
-        '<p class="centre">Les résultats seront dévoilés le <strong>' + echapper(dateLisible(new Date(C.RESULTATS))) + "</strong>, " +
-        "une fois que toutes les équipes seront passées en cuisine.</p>" +
+        '<p class="centre">Les résultats ne sont pas encore disponibles.</p>' +
         '<p class="centre fleuron">&#10086;</p>'
       );
       return;
@@ -342,8 +329,13 @@
       });
 
       afficher(
-        (admin ? '<p class="note-info">Page de contrôle : résultats provisoires, visibles avant la date. ' +
-          "Dévoilement prévu le " + echapper(dateLisible(new Date(C.RESULTATS))) + ".</p>" : "") +
+        (admin ? '<div class="note-info">' +
+          (r.revele
+            ? "<p>Les résultats sont <strong>visibles par tout le monde</strong> et les votes sont clos.</p>" +
+              '<button type="button" class="simple" data-reveler="non">Cacher les résultats</button>'
+            : "<p>Les résultats sont <strong>cachés</strong> : seule cette page les affiche.</p>" +
+              '<button type="button" data-reveler="oui">Révéler les résultats à tout le monde</button>') +
+          "</div>" : "") +
         "<h2>Les résultats</h2>" +
         '<p class="centre discret">Le classement de la semaine</p>' +
         '<table class="podium"><thead><tr><th></th><th>Équipe</th>' + (admin ? '<th class="nb">Avis</th>' : "") + '<th class="nb">Moyenne</th></tr></thead><tbody>' + podium + "</tbody></table>" +
@@ -369,6 +361,14 @@
   });
 
   contenu.addEventListener("click", function (ev) {
+    var rv = ev.target.closest("[data-reveler]");
+    if (rv) {
+      var oui = rv.getAttribute("data-reveler") === "oui";
+      if (oui && !confirm("Révéler les résultats à toute la famille ? Les votes seront clos.")) return;
+      rv.disabled = true;
+      return api("reveler", { valeur: oui }).then(function () { vueResultats(true); })
+        .catch(function (e) { afficher(messageErreur(e)); });
+    }
     var n = ev.target.closest("[data-noter]");
     if (n) { ev.preventDefault(); return vueNoter(n.getAttribute("data-noter")); }
     var a = ev.target.closest("a[data-vue]");

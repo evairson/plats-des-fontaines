@@ -5,7 +5,6 @@
 
 var SEMAINE = "2026-12-21";            // le lundi
 var FUSEAU = "+01:00";
-var RESULTATS = "2026-12-27T10:00:00+01:00";
 
 var EQUIPES = [
   { id: "laurent",     jour: "lundi",    membres: ["Laurent", "Laura", "Eva"] },
@@ -47,15 +46,19 @@ function repondre(objet) {
 // ---------- Traitement ----------
 
 function traiter(req) {
-  // Page /admin : résultats provisoires, sans attendre la date.
-  if (req.action === "admin") return { ok: true, resultats: calculer(lireVotes()) };
+  // Page /admin : résultats provisoires, et bouton pour les révéler à tous.
+  var proprietes = PropertiesService.getScriptProperties();
+  if (req.action === "reveler") proprietes.setProperty("revele", req.valeur ? "oui" : "non");
+  var resultatsOuverts = proprietes.getProperty("revele") === "oui";
+  if (req.action === "admin" || req.action === "reveler") {
+    return { ok: true, revele: resultatsOuverts, resultats: calculer(lireVotes()) };
+  }
 
   var votant = String(req.votant || "");
   var eqVotant = equipeDe(votant);
   if (!eqVotant) throw new Error("Cette personne ne fait pas partie de la liste.");
 
   var maintenant = new Date();
-  var resultatsOuverts = maintenant >= new Date(RESULTATS);
 
   if (req.action === "voter") {
     var eq = equipe(req.equipe);

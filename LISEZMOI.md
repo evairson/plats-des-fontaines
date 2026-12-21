@@ -7,7 +7,7 @@ Petit site de vote pour le concours de cuisine de la semaine.
 - Huit critères notés de 1 à 10 : goût, visuel, amabilité des serveurs, écologie, originalité, quantité, effort, local.
 - Les notes de Grand Maman comptent double.
 - On peut modifier ses notes jusqu'à la fin de la semaine.
-- Les résultats (moyennes uniquement, sans les noms) s'affichent le dimanche 27 décembre à 10 h.
+- Les résultats (moyennes uniquement, sans les noms) restent cachés jusqu'à ce qu'on clique sur « Révéler les résultats » dans la page `/admin`.
 
 ## Les fichiers
 
@@ -58,4 +58,4 @@ Modifier **à la fois** `config.js` et le haut de `Code.gs`, puis dans Apps Scri
 
 ## Page de contrôle
 
-L'adresse `/admin` (par exemple `https://<votre-pseudo>.github.io/<nom-du-depot>/admin/`) affiche les résultats provisoires à tout moment, avec le nombre d'avis reçus par équipe, pour vérifier que tout fonctionne. Elle n'est pas protégée. Il faut aussi envoyer le dossier `admin` sur GitHub.
+L'adresse `/admin` (par exemple `https://<votre-pseudo>.github.io/<nom-du-depot>/admin/`) affiche les résultats provisoires à tout moment, avec le nombre d'avis reçus par équipe, et le bouton pour révéler (ou cacher à nouveau) les résultats à toute la famille. Une fois révélés, les votes sont clos. Elle n'est pas protégée. Il faut aussi envoyer le dossier `admin` sur GitHub.
