@@ -3,7 +3,7 @@
 
 window.CONFIG = {
   // Adresse de l'application Web Google Apps Script (voir LISEZMOI.md).
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbyenfdd-Anl8Lpeul5HQNt5iwborjtefLF87L0eqv_ZSGcnm7i7NNz2f3ln0AFmOf4/exec",
 
   // Le lundi de la semaine du concours.
   SEMAINE: "2026-12-21",
