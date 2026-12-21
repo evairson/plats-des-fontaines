@@ -21,7 +21,7 @@ window.CONFIG = {
     { id: "gout",        nom: "Le goût",                  aide: "Est-ce que c'était bon ?" },
     { id: "visuel",      nom: "Le visuel",                aide: "La présentation, l'assiette, la table." },
     { id: "amabilite",   nom: "L'amabilité des serveurs", aide: "L'accueil et le service." },
-    { id: "ecologie",    nom: "L'écologie",               aide: "Produits de saison, peu de déchets, pas de gaspillage." },
+    { id: "ecologie",    nom: "L'écologie",               aide: "Produits de saison, peu de déchets, végé." },
     { id: "originalite", nom: "L'originalité",            aide: "Une recette qui sort de l'ordinaire." },
     { id: "quantite",    nom: "La quantité",              aide: "Assez pour tout le monde, sans excès." },
     { id: "effort",      nom: "L'effort",                 aide: "Le travail et le soin apportés." },
