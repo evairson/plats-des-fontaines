@@ -8,7 +8,7 @@ var FUSEAU = "+01:00";
 
 var EQUIPES = [
   { id: "laurent",     jour: "lundi",    membres: ["Laurent", "Laura", "Eva"] },
-  { id: "grand-maman", jour: "mardi",    membres: ["Grand Maman", "Raph", "Madeleine"] },
+  { id: "grand-maman", jour: "mardi",    membres: ["Grand Maman", "Raph", "Madelaine"] },
   { id: "caro",        jour: "mercredi", membres: ["Caro", "Véra", "Zoé"] },
   { id: "camille",     jour: "vendredi", membres: ["Camille", "Pierre", "Anaïs"] },
   { id: "isa",         jour: "samedi",   membres: ["Isa", "Lucy", "Olivier"] }
